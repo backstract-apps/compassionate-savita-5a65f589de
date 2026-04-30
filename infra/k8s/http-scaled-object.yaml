@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: compassionate-savita-5a65f589de-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-0f9de6-coll-50b9042f4e2e4d338bc98d1d1e3ca7f3/ # e.g. /infallible-naveen-... compassionate-savita-5a65f589de/
+  scaleTargetRef:
+    name: compassionate-savita-5a65f589de-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: compassionate-savita-5a65f589de-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
